@@ -1,0 +1,161 @@
+Sthira Yog — Implementation Playbook	Confidential Draft
+
+
+
+STHIRA YOG
+
+IMPLEMENTATION PLAYBOOK
+
+How to Execute the Business Proposal, Phase by Phase
+
+Prepared for: Prakash
+
+Companion to: Sthira Yog Business Proposal & Strategy Report
+
+and the Sthira Yog Implementation Tracker (workbook)
+
+June 2026
+
+
+
+
+Table of Contents
+
+
+
+
+
+
+
+
+How to Use This Playbook
+
+This playbook explains how and why to execute each phase of the roadmap laid out in the business proposal (Section 10). It works alongside a companion spreadsheet — the Sthira Yog Implementation Tracker — which holds the actual task list with owners, dates, status, and costs, referenced here by task ID (for example, P0-01) so the two stay in sync.
+
+Use this playbook to understand the reasoning behind each step, the tools recommended, and the order things need to happen in.
+
+Use the tracker day to day: update the Status dropdown as tasks move, and the Phase Summary and Budget tabs update automatically.
+
+Every phase below ends with explicit exit criteria. Treat these as real gates — the biggest execution risk in this plan isn't the market, it's moving to the next phase (especially the automated health engine in Phase 3) before the previous one has actually validated.
+
+None of the legal, tax, or compliance guidance in this playbook is professional advice. Specific steps flag where a lawyer, CA, or registered dietitian should be brought in — treat those as required stops, not optional ones.
+
+Phase 0 — Validate (Weeks 0–10)
+
+Objective: Prove people will pay before building any software, and put a light legal and brand foundation in place without overbuilding it.
+
+0.1 Legal & Entity Setup
+
+Two structures are realistic at this stage: an LLP or a Private Limited Company (P0-01). An LLP is cheaper, has lighter annual compliance, and suits a founder who isn't planning to raise institutional funding soon. A Private Limited Company costs and complies more, but it's what investors expect if there's any chance of raising equity later, and it allows ESOPs if instructors or early hires are brought on with equity. This is a real decision, not a formality — if there's genuine uncertainty, default to Pvt Ltd, since converting an LLP to a company later is possible but adds cost and friction.
+
+Either way, incorporation itself (P0-02) typically runs ₹7,000–35,000 all-in including professional fees, varying by state and capital. DPIIT/Startup India recognition (P0-04) is free once the entity exists — there's no reason to skip it; the certificate is useful credibility collateral even before the AYUSH-specific recognition pursued in Phase 3.
+
+Keep the legal footprint light at this stage. A lightweight Terms-of-participation, liability waiver, and health-disclosure form for the pilot batch (P0-05) is enough. The full Terms of Service, Privacy Policy, and DPDP consent infrastructure (covered in Phase 1) can wait until there's an actual app collecting actual user data — building it now means guessing at requirements that aren't settled yet.
+
+0.2 Content & Brand
+
+The fastest, cheapest way to validate interest is content, not paid ads (P0-06 through P0-09). Mallakhamb and rope-yoga demonstration footage is the single highest-leverage asset this business has — it's visually arresting even to people with no interest in yoga, and it costs nothing but filming and editing time. Publish consistently before spending a rupee on acquisition; the goal by the end of Phase 0 is to know whether the content alone can pull in interested people, which de-risks every later marketing assumption.
+
+0.3 Running the Pilot Batch
+
+This is the core of Phase 0 (P0-10 through P0-17), and it should run on off-the-shelf tools rather than custom software: Zoom or Google Meet for live delivery, Google Forms or Calendly for signup, and Razorpay Payment Links for collecting the pilot fee. Payment Links need no app integration — just a shareable link generated from the Razorpay dashboard — which makes them the right tool for this stage specifically (see the Vendor & Tool Reference tab in the tracker).
+
+Recruit a real cohort (target 15–20), run the batch for 4–6 weeks, and track attendance and progress in a shared spreadsheet rather than building anything custom. The output that matters from this phase isn't the spreadsheet — it's the answer to whether people will actually pay an ongoing subscription, not just a one-time pilot fee.
+
+0.4 Dietitian Outreach
+
+Start the conversation with 2–3 candidate Registered Dietitians now (P0-18), even though the formal contract doesn't happen until Phase 3 (P3-02). This is a relationship worth building early — a good dietitian partner is also a useful sounding board for how the diet-planning feature should work before any of it gets built.
+
+Exit criteria — don't start the next phase until: the pilot batch filled to a reasonable capacity, participants indicated willingness to pay an ongoing subscription (not just the one-time pilot fee), and the content engine is showing measurable organic engagement independent of paid spend. If any of these is weak, iterate on Phase 0 — don't start building software on a guess (P0-19).
+
+Phase 1 — Lean MVP (Weeks 10–20)
+
+Objective: Build the smallest software product that replaces the manual Phase 0 workflow with something bookable and billable — without yet building the automated health/diet engine, which is the highest-risk, highest-effort piece of the whole roadmap (see proposal Section 8.3).
+
+1.1 Tech Stack Decision
+
+(P1-01) Given the engineering background already in the family, a custom build is a reasonable default rather than a no-code platform — it avoids the lock-in and scaling ceiling no-code tools eventually hit, and there's already the capability to do it. A practical, low-overhead stack for this stage: Supabase for the backend and database (it handles auth, Postgres, and row-level security out of the box, which matters once health data enters the picture), and Vercel for hosting the frontend. Both have generous free tiers, so Phase 1 can run at near-zero infrastructure cost.
+
+If a no-code route is preferred instead for speed, that's a legitimate call too — just budget for a likely rebuild once wearable integrations and the automated engine arrive in Phases 2 and 3, since most no-code platforms struggle with that level of custom logic.
+
+1.2 Build the Booking & Billing Core
+
+(P1-02 through P1-06) Razorpay Subscriptions with UPI Autopay is the natural fit for the recurring batch-subscription model. UPI Autopay mandates are capped at ₹15,000 per transaction without extra authentication — well above anything this product will charge per billing cycle — and it's the dominant recurring-payment rail in India by a wide margin, which matters for conversion. Build the manual activity-logging form (P1-06) as a deliberate placeholder: it gets replaced by real wearable sync in Phase 2, but it lets Phase 1 launch without waiting on the HealthKit/Health Connect integration work.
+
+1.3 Compliance, Light-Touch but Real
+
+(P1-07, P1-08) This is the point to bring in the DPDP consent screen and a proper lawyer-reviewed Terms of Service and Privacy Policy — not because the user base is large yet, but because retrofitting consent flows after real health data is already flowing in is far more expensive than building them in from the first release (see proposal Section 9.1).
+
+Exit criteria — don't start the next phase until: the existing waitlist/pilot cohort can book a class, pay for it, and log activity manually through the app without the founder personally walking them through it (P1-09 through P1-11).
+
+Phase 2 — Core Platform (Weeks 20–36)
+
+Objective: Add the wearable integration and tracking layer that differentiates this from a plain booking app, and launch the 1:1 premium tier.
+
+2.1 Wearable Integration
+
+(P2-01 through P2-03) Two developer accounts unlock most of this: the Apple Developer Program ($99/year, ≈ ₹8,500) for HealthKit access on iOS, and the Google Play Console ($25 one-time, ≈ ₹2,100) for Health Connect on Android — Health Connect replaced Google Fit as the standard Android health-data API. Fitbit's Web API extends coverage for users on dedicated wearables and has a free developer tier. Build HealthKit and Health Connect first, since together they cover almost every smartphone; treat Fitbit and Garmin integration as additive, not foundational.
+
+2.2 Dashboard & Premium Tier
+
+(P2-04, P2-05) The progress dashboard is what makes the wearable data feel valuable rather than just collected — streaks, trends, and milestones, not raw numbers. The 1:1 booking and premium calendar should be priced and scheduled separately from batch classes from day one, since it's the highest-margin part of the business model and the instructor's most constrained resource.
+
+2.3 Security Hardening
+
+(P2-06, P2-07) This is where the OWASP-aligned practices flagged in the proposal (Section 8.4) get implemented concretely: role-based access so only the right staff can see health records, encryption in transit and at rest, and a basic security review before this becomes the system of record for real health data. Doing this before the automated diet engine in Phase 3 matters — that engine increases both the sensitivity and the volume of health data flowing through the system.
+
+2.4 First Hires
+
+(P2-09, P2-10) Content/social is arguably the more urgent of the two hires, since it's the growth engine that's been running since Phase 0 — handing it off to a dedicated person frees the founder and the instructor to focus on the product and the floor, respectively, rather than constantly context-switching back to content production.
+
+Exit criteria — don't start the next phase until: wearable sync is working reliably for at least iOS and Android, the 1:1 tier has its first paying bookings, and the security review has no open high-severity items (P2-08).
+
+Phase 3 — Differentiate & Scale (Weeks 36–52)
+
+Objective: Turn on the automated health/diet engine — the most distinctive and the most sensitive part of the product — and start building institutional credibility.
+
+3.1 The Automated Engine, Built the Safe Way
+
+(P3-01 through P3-04) Build this in the order the proposal recommends (Section 8.3): the engine generates a draft recommendation from wearable and intake data, and a qualified human reviews it before it reaches the user — the contracted Registered Dietitian (P3-02) for diet plans, the instructor for activity and practice plans. Pilot this with a small subset of Premium users (P3-04) before rolling it out broadly. This is the single highest-risk feature in the entire roadmap, both for output quality and for liability, and it's worth being deliberately conservative about the rollout pace rather than rushing it to market.
+
+3.2 Institutional Credibility
+
+(P3-05, P3-06) Applying for Ministry of AYUSH recognition and mapping the instructor's certifications to Yoga Alliance are both free or low-cost moves that pay back in trust — which matters more for a wellness product handling health data than for almost any other category of app.
+
+3.3 Compliance Audit
+
+(P3-07) With real users, real health data, and an automated recommendation engine now live, this is the point to have a lawyer formally audit DPDP compliance: consent flows, data residency, and whether usage has reached the point where Significant Data Fiduciary thresholds — which can trigger a mandatory Data Protection Officer appointment — are coming into view.
+
+3.4 Corporate Pilot
+
+(P3-08, P3-09) A single signed corporate wellness contract at this stage is worth more as a proof point than the revenue itself — it validates the B2B2C channel described in the proposal's market analysis (Section 4.3) before significant sales effort goes into scaling it.
+
+Exit criteria — don't start the next phase until: the automated engine has completed its dietitian-reviewed pilot with no safety incidents, at least one of the AYUSH or Yoga Alliance applications is submitted, and there's a signed or near-signed corporate pilot.
+
+Phase 4 — Expand (Week 52+)
+
+Objective: Scale delivery beyond the founder's and the instructor's personal hours.
+
+4.1 Teacher Training Pipeline
+
+(P4-01, P4-02) This is both an operational necessity and a revenue line in its own right (proposal Section 7). Training certified instructors in rope-yoga and mallakhamb fundamentals is what lets batch capacity grow without the instructor personally teaching every session — the bottleneck flagged as the top risk in the proposal's risk register (Section 14).
+
+4.2 Capacity & Geography
+
+(P4-03, P4-04) Expanding batch capacity should track directly with the new instructor pipeline, not run ahead of it. International/NRI expansion (timezone-friendly batches, USD-denominated pricing) is worth formally evaluating here rather than earlier, since by this point there's real data on which content and positioning actually resonates with that segment.
+
+4.3 Revisit the Funding Question
+
+(P4-05) By this point there's real data — fill rates, churn, CAC, and 1:1 conversion rate, the four metrics flagged in the proposal's financial section (Section 13) — to make an informed bootstrap-vs-raise decision, rather than guessing at it the way a pre-revenue pitch would have to.
+
+Using the Tracker Day to Day
+
+A simple weekly rhythm works well with this workbook: at the start of each week, filter the Master Tasks tab to the current phase and review anything marked Blocked or overdue against its Due Date. Update Status as work moves — the row color updates automatically, so a quick glance down the Status column shows where things stand. The Start Here tab's Phase Summary and the Budget by Workstream tab both recalculate live from Master Tasks, so they stay accurate without any manual upkeep.
+
+If the real start date slips, update the single Project Start Date cell on the Start Here tab (C13) rather than editing individual task dates — every date in the tracker is computed from that one cell plus each task's week-offset, so the whole plan shifts together.
+
+
+
+Disclaimer: This playbook and its companion tracker are planning documents, not legal, financial, tax, or medical advice. Treat every point in Sections 0.1, 1.3, 3.1, and 3.3 as a required professional consultation, not an optional one — a lawyer, chartered accountant, and registered dietitian should each review the relevant pieces before they go live with real users.
+
+Page  of

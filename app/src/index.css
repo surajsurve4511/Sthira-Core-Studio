@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 6% 2%;
+    --foreground: 0 0% 100%;
+    --card: 240 5% 7%;
+    --card-foreground: 0 0% 100%;
+    --popover: 240 5% 7%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 80 96% 73%;
+    --primary-foreground: 240 6% 2%;
+    --secondary: 240 4% 11%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 4% 11%;
+    --muted-foreground: 240 5% 63%;
+    --accent: 186 96% 73%;
+    --accent-foreground: 240 6% 2%;
+    --destructive: 318 96% 73%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 100% / 0.03;
+    --input: 240 4% 11%;
+    --ring: 80 96% 73%;
+    --radius: 0.5rem;
+    --sidebar-background: 240 5% 7%;
+    --sidebar-foreground: 240 5% 90%;
+    --sidebar-primary: 80 96% 73%;
+    --sidebar-primary-foreground: 240 6% 2%;
+    --sidebar-accent: 240 4% 11%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 100% / 0.03;
+    --sidebar-ring: 80 96% 73%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-void text-primary antialiased;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1A1A1E;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2A2A2E;
+}
+
+/* Canvas container */
+.canvas-container canvas {
+  display: block;
+}
