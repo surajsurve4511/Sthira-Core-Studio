@@ -1,6 +1,15 @@
-# ⚛️ ANU (Sthira Core) — Real-Time GPU AI Development Studio
+# ⚛️ Sthira Core (`ANU`) — Free Open-Source Real-Time GPU AI Development Studio
 
-> Next-generation AI model development cockpit and real-time GPU telemetry studio featuring WebGL Luminous Core shaders, Canvas 2D fluid trace activity graphs, and multi-model queue management.
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPLv3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+[![Stack: React 19 + Three.js + R3F](https://img.shields.io/badge/Stack-React%2019%20%7C%20Three.js%20%7C%20WebGL-blue.svg)](app/)
+
+![Sthira Core Architecture](docs/architecture.png)
+
+> Next-generation **free, open-source AI model development cockpit and real-time GPU telemetry studio** featuring WebGL Luminous Core shaders, Canvas 2D fluid trace activity graphs, and multi-model queue management.
+
+- **License:** `AGPL-3.0-or-later` ([LICENSE](LICENSE)) | **Cite:** [CITATION.cff](CITATION.cff) | **Contribute:** [CONTRIBUTING.md](CONTRIBUTING.md)
+- **Commercial Licensing:** Contact **Suraj Prakash Surve** (`@surajsurve4511` / [surajsurve4511.github.io](https://surajsurve4511.github.io))
+- **Tags:** `#webgl` `#threejs` `#react-three-fiber` `#ai-studio` `#gpu-telemetry` `#react19` `#open-source`
 
 ---
 
